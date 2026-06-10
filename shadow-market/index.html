@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHADOW MARKET // SYSTEM ONLINE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Boot Sequence Overlay -->
+    <div id="boot-sequence">
+      <div id="boot-text"></div>
+    </div>
+
+    <header>
+      <div class="status-indicator">
+        <div class="dot"></div>
+        <span>System Status: <span class="glitch-text" data-text="ENCRYPTED">ENCRYPTED</span></span>
+      </div>
+      <div class="header-center">
+        SHADOW MARKET v1.0.4
+      </div>
+      <div class="header-right">
+        Uptime: <span id="uptime">00:00:00</span> // Session: <span id="session-timer" class="error">15:00</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="app-container">
+        <!-- Sidebar Left: Account & Terminal Logs -->
+        <aside class="sidebar" aria-label="Account and Terminal Logs">
+          <div class="sidebar-section">
+            <h3 class="selector-label" id="session-logs-heading">Session Logs</h3>
+            <div id="session-logs" class="feed-container" role="log" aria-labelledby="session-logs-heading" aria-live="polite">
+              <div class="feed-item">
+                <span class="feed-time">[23:14:02]</span> Initializing handshake...
+              </div>
+              <div class="feed-item">
+                <span class="feed-time">[23:14:03]</span> VPN Tunnel established.
+              </div>
+              <div class="feed-item">
+                <span class="feed-time">[23:14:05]</span> Welcome, User_7741.
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content: Products -->
+        <section class="content-area" aria-label="Products Grid">
+          <nav id="category-filters" class="category-filters">
+            <button class="filter-btn active" data-category="ALL">[ALL]</button>
+            <button class="filter-btn" data-category="PSYCHEDELICS">[PSYCHEDELICS]</button>
+            <button class="filter-btn" data-category="STIMULANTS">[STIMULANTS]</button>
+            <button class="filter-btn" data-category="SYNTHETICS">[SYNTHETICS]</button>
+          </nav>
+          <div id="product-grid" class="product-grid">
+            <!-- Products will be injected here -->
+        </section>
+
+        <!-- Sidebar Right: Cart & Transactions -->
+        <aside class="sidebar" aria-label="Cart and Transactions">
+          <div class="sidebar-section" style="flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+            <h3 class="selector-label" id="cart-heading">Active Orders</h3>
+            <div id="cart-container" class="feed-container" aria-labelledby="cart-heading" aria-live="polite">
+              <div class="feed-item" style="color: var(--text-dim); text-align: center; margin-top: 20px;">
+                Cart empty.
+              </div>
+            </div>
+          </div>
+          <div class="sidebar-section" style="margin-top: 20px;">
+            <button id="checkout-trigger" class="buy-btn" style="width: 100%;" disabled aria-label="Execute Order">Execute Order</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Modal: Checkout -->
+    <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal">
+        <div class="modal-header" id="modal-title">Payment Gateway // M-PESA</div>
+        <div id="modal-content">
+          <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 20px;">
+            Secure STK Push will be initiated. Dead drop coordinates will be provided post-payment.
+          </p>
+
+          <div class="input-group">
+            <label for="delivery-zone">Delivery Sector (Dead Drop)</label>
+            <select id="delivery-zone" aria-required="true">
+              <option value="nairobi-cbd" data-fee="500" data-eta="1-2 Hours">Nairobi - CBD / Westlands</option>
+              <option value="nairobi-environs" data-fee="800" data-eta="2-4 Hours">Nairobi - Environs</option>
+              <option value="mombasa" data-fee="1500" data-eta="24 Hours">Mombasa Region</option>
+              <option value="nakuru" data-fee="1200" data-eta="12-24 Hours">Nakuru</option>
+              <option value="kisumu" data-fee="1500" data-eta="24-48 Hours">Kisumu</option>
+            </select>
+          </div>
+
+          <div class="input-group" style="margin-top: 15px;">
+            <label for="phone-number">Phone Number (254xxx)</label>
+            <input type="text" id="phone-number" placeholder="254712345678" aria-required="true" />
+          </div>
+
+          <div class="input-group" style="margin-top: 15px;">
+            <label for="courier-notes">Courier Instructions</label>
+            <textarea id="courier-notes" rows="3" placeholder="Leave under the blue rock..." style="resize: vertical;"></textarea>
+            <button id="encrypt-btn" class="buy-btn" style="margin-top: 5px; background-color: var(--warning); color: black;">Encrypt Notes</button>
+          </div>
+
+          <div class="checkout-summary" style="margin-top: 20px; font-size: 0.85rem; border-top: 1px dashed var(--border); padding-top: 15px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+              <span>Subtotal:</span>
+              <span id="modal-subtotal">0.00 KES</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px; color: var(--text-dim);">
+              <span>Delivery Fee:</span>
+              <span id="modal-delivery-fee">500.00 KES</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; color: var(--primary); font-weight: bold; font-size: 1rem;">
+              <span>Total:</span>
+              <span id="modal-total">0.00 KES</span>
+            </div>
+            <div style="color: var(--primary); text-align: center; font-size: 0.75rem; letter-spacing: 1px;">
+              [ ETA: <span id="modal-eta">1-2 Hours</span> ]
+            </div>
+          </div>
+          <button id="confirm-payment" class="buy-btn" style="width: 100%; margin-top: 20px;" disabled>Awaiting Encryption...</button>
+          <button id="close-modal" style="background: transparent; border: none; color: var(--error); cursor: pointer; font-size: 0.7rem; margin-top: 10px; width: 100%;">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast-container" aria-live="assertive"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
